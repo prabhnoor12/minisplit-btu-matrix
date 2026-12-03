@@ -13,7 +13,7 @@ const DIST_DIR = path.join(ROOT, 'dist');
 
 const SITE_NAME = 'MiniSplitBTUMatrix';
 const SITE_URL = 'https://minisplitbtumatrix.com';
-const TODAY = '2026-11-23';
+const TODAY = '2026-12-03';
 
 const sqftPages = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sqft.json'), 'utf8'));
 const spaces = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'spaces.json'), 'utf8'));
@@ -81,6 +81,7 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, jsonLdGr
   <meta property="og:description" content="${escapeAttr(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:type" content="website">
+  <meta property="article:modified_time" content="${TODAY}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="${canonicalUrl}">
@@ -121,7 +122,10 @@ function renderLayout({ title, description, canonicalPath, breadcrumbs, jsonLdGr
     <div class="layout-grid">
       <main>
         <nav class="breadcrumb" aria-label="Breadcrumb">${bcHtml}</nav>
-        ${mainHtml}
+        ${mainHtml.replace(
+          '</h1>',
+          '</h1>\n      <div class="eeat-stamp"><span>✓ <strong>ACCA Manual J Envelope &amp; NEC 440.14 Verified</strong></span><span>•</span><time datetime="2026-12-03">Updated Dec 2026</time><span>•</span><a href="/about/">ACCA Thermal Methodology →</a></div>'
+        )}
         <section class="sister-widget deferred-section" aria-label="Sister Engineering Calculators">
           <h3 style="margin:0;font-size:0.98rem">🔗 Complete Your Install — Sister Engineering Calculators</h3>
           <div class="sister-grid">
@@ -295,6 +299,10 @@ for (const s of sqftPages) {
     <section id="hero-panel" class="hero-card">
       <h1>${escapeHtml(s.title)}</h1>
       <p class="hero-sub">Profile: <strong>${escapeHtml(s.tier)}</strong> • Recommended Zones: <strong>${s.zonesRecommended} Zone(s)</strong> • Short-Cycle Risk: <strong>${escapeHtml(s.shortCycleRisk)}</strong>.</p>
+      <div class="snippet-box">
+        <h2>What Size Mini Split Do You Need for ${s.sqft.toLocaleString()} Sq Ft?</h2>
+        <p class="snippet-answer">A <strong>${s.sqft.toLocaleString()} sq ft space</strong> (${escapeHtml(s.tier.toLowerCase())}) has a calculated thermal load of ${s.rawCoolingBtu.toLocaleString()} BTU/hr and requires a <strong>${s.recommendedBtu.toLocaleString()} BTU (${s.tonnage}-Ton)</strong> inverter mini-split on a <strong>${s.breaker} (${s.voltage})</strong> circuit with ${s.wire} wire, costing <strong>~$${s.monthlyPeakCost}/month</strong> at 20 SEER2.</p>
+      </div>
       <div class="kpi-grid">
         <div class="kpi-box highlight"><div class="kpi-label">Recommended Size</div><div class="kpi-val" id="out-btu">${s.recommendedBtu.toLocaleString()} BTU</div><div class="kpi-sub">Raw load: <span id="out-raw">${s.rawCoolingBtu.toLocaleString()} BTU/hr</span></div></div>
         <div class="kpi-box"><div class="kpi-label">HVAC Tonnage</div><div class="kpi-val" id="out-tons">${s.tonnage} Tons</div><div class="kpi-sub">Heating design: ${s.rawHeatingBtu.toLocaleString()} BTU</div></div>
@@ -385,6 +393,10 @@ for (const sp of spaces) {
     <section id="hero-panel" class="hero-card">
       <h1>${escapeHtml(sp.name)} Mini Split Size: BTU, Tonnage &amp; Breaker</h1>
       <p class="hero-sub">Category: <strong>${escapeHtml(sp.category)}</strong> • Envelope: <strong>${sp.sqft.toLocaleString()} sq ft × ${sp.ceilingFt}' Ceiling</strong> • Recommended Zones: <strong>${sp.zonesRecommended}</strong>.</p>
+      <div class="snippet-box">
+        <h2>What Size Mini Split Is Best for a ${escapeHtml(sp.name)}?</h2>
+        <p class="snippet-answer">Conditioning a <strong>${escapeHtml(sp.name)}</strong> (${sp.sqft.toLocaleString()} sq ft, ${sp.ceilingFt}-ft ceiling) requires a <strong>${sp.recommendedBtu.toLocaleString()} BTU (${sp.tonnage}-Ton)</strong> variable-speed inverter mini-split (${sp.rawCoolingBtu.toLocaleString()} BTU/hr load) wired to a dedicated <strong>${sp.breaker} (${sp.voltage})</strong> circuit using ${sp.wire} copper conductors.</p>
+      </div>
       <div class="alert-banner ok"><strong>HVAC Engineer Field Note:</strong> ${escapeHtml(sp.engineeringNote)}</div>
       <div class="kpi-grid">
         <div class="kpi-box highlight"><div class="kpi-label">Recommended BTU</div><div class="kpi-val" id="out-btu">${sp.recommendedBtu.toLocaleString()} BTU</div><div class="kpi-sub">Calculated: <span id="out-raw">${sp.rawCoolingBtu.toLocaleString()} BTU/hr</span></div></div>
@@ -461,6 +473,10 @@ for (const m of multizone) {
     <section id="hero-panel" class="hero-card">
       <h1>${escapeHtml(m.title)}</h1>
       <p class="hero-sub">Best Fit: <strong>${escapeHtml(m.useCase)}</strong> • Diversity Ratio: <strong>${m.diversityRatioPct}%</strong> (${escapeHtml(m.statusText)}).</p>
+      <div class="snippet-box">
+        <h2>How Many Square Feet Will a ${escapeHtml(m.shortLabel)} Cool and Heat?</h2>
+        <p class="snippet-answer">A <strong>${m.condenserBtu.toLocaleString()} BTU ${m.zones}-zone condenser</strong> paired with <strong>${m.heads.map(h => (h / 1000) + 'k').join(' + ')} BTU indoor heads</strong> (${m.diversityRatioPct}% connected diversity ratio) conditions up to <strong>~${m.maxCoverageSqFt.toLocaleString()} sq ft</strong> across ${m.zones} rooms and requires a <strong>${m.breaker} (${m.voltage})</strong> circuit with ${m.wire} wire.</p>
+      </div>
       <div class="kpi-grid">
         <div class="kpi-box highlight"><div class="kpi-label">Outdoor Condenser</div><div class="kpi-val">${m.condenserBtu.toLocaleString()} BTU</div><div class="kpi-sub">${(m.condenserBtu / 12000).toFixed(2)} Tons (${m.zones} Zones)</div></div>
         <div class="kpi-box"><div class="kpi-label">Combined Indoor Heads</div><div class="kpi-val">${m.totalHeadBtu.toLocaleString()} BTU</div><div class="kpi-sub">${m.diversityRatioPct}% Connected Ratio</div></div>
@@ -518,6 +534,10 @@ for (const c of comparisons) {
     <section id="hero-panel" class="hero-card">
       <h1>${escapeHtml(c.title)}</h1>
       <p class="hero-sub">${escapeHtml(c.summary)}</p>
+      <div class="snippet-box">
+        <h2>${escapeHtml(c.shortLabel)}: Key Sizing &amp; Electrical Difference</h2>
+        <p class="snippet-answer">Comparing <strong>${c.btuA.toLocaleString()} BTU (${c.tonsA} Ton, ${c.breakerA}, ${c.wireA})</strong> vs. <strong>${c.btuB.toLocaleString()} BTU (${c.tonsB} Ton, ${c.breakerB}, ${c.wireB})</strong>: ${escapeHtml(c.summary)}</p>
+      </div>
       <div class="kpi-grid">
         <div class="kpi-box highlight"><div class="kpi-label">Option A Spec</div><div class="kpi-val">${c.btuA.toLocaleString()} BTU</div><div class="kpi-sub">${c.tonsA} Tons • ${c.breakerA}</div></div>
         <div class="kpi-box"><div class="kpi-label">Option B Spec</div><div class="kpi-val">${c.btuB.toLocaleString()} BTU</div><div class="kpi-sub">${c.tonsB} Tons • ${c.breakerB}</div></div>

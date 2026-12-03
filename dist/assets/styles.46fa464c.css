@@ -291,3 +291,18 @@ th { background: var(--surface-alt); font-weight: 700; font-size: 0.82rem; text-
 @media print {
   .binder-drawer, .binder-backdrop, .binder-btn, .action-bar, .sister-widget { display: none !important; }
 }
+
+/* E-E-A-T Stamp & Position-0 Featured Snippet Box */
+.eeat-stamp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  margin: -2px 0 12px; padding: 6px 10px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 0.76rem;
+  background: var(--surface-alt); border-left: 3px solid #16a34a; color: var(--text-muted);
+}
+.eeat-stamp strong { color: var(--text); }
+.snippet-box {
+  margin: 12px 0 14px; padding: 13px 15px; border-radius: 8px;
+  border: 1px solid var(--border); border-left: 4px solid var(--brand); background: var(--surface-alt);
+}
+.snippet-box h2 { margin: 0 0 6px; font-size: 1rem; line-height: 1.3; }
+.snippet-answer { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text); }
